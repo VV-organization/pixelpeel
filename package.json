@@ -1,0 +1,8 @@
+{
+  "name": "pixelpeel",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 5389 --bind 127.0.0.1 --directory public",
+    "build": "node build.mjs"
+  }
+}

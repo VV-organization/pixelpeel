@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T15:40:39.036Z",
+  "title": "Дизайн-система PixelPeel",
+  "extensions": {
+    "colorMeta": {
+      "green": {
+        "role": "primary",
+        "displayName": "Зелёный экран",
+        "tonalRamp": [
+          "oklch(15% 0.0629 151.09)",
+          "oklch(26% 0.1090 151.09)",
+          "oklch(38% 0.1592 151.09)",
+          "oklch(49% 0.1886 151.09)",
+          "oklch(61% 0.1634 151.09)",
+          "oklch(72% 0.1173 151.09)",
+          "oklch(84% 0.0671 151.09)",
+          "oklch(95% 0.0210 151.09)"
+        ]
+      },
+      "soft": {
+        "role": "primary",
+        "displayName": "Светло-зелёный",
+        "tonalRamp": [
+          "oklch(15% 0.0454 153.02)",
+          "oklch(26% 0.0788 153.02)",
+          "oklch(38% 0.1151 153.02)",
+          "oklch(49% 0.1363 153.02)",
+          "oklch(61% 0.1181 153.02)",
+          "oklch(72% 0.0848 153.02)",
+          "oklch(84% 0.0485 153.02)",
+          "oklch(95% 0.0151 153.02)"
+        ]
+      },
+      "mint": {
+        "role": "neutral",
+        "displayName": "Мята",
+        "tonalRamp": [
+          "oklch(15% 0.0252 154.59)",
+          "oklch(26% 0.0437 154.59)",
+          "oklch(38% 0.0638 154.59)",
+          "oklch(49% 0.0756 154.59)",
+          "oklch(61% 0.0655 154.59)",
+          "oklch(72% 0.0470 154.59)",
+          "oklch(84% 0.0269 154.59)",
+          "oklch(95% 0.0084 154.59)"
+        ]
+      },
+      "red": {
+        "role": "secondary",
+        "displayName": "Метка предмета",
+        "tonalRamp": [
+          "oklch(15% 0.0856 27.89)",
+          "oklch(26% 0.1484 27.89)",
+          "oklch(38% 0.2169 27.89)",
+          "oklch(49% 0.2568 27.89)",
+          "oklch(61% 0.2226 27.89)",
+          "oklch(72% 0.1598 27.89)",
+          "oklch(84% 0.0913 27.89)",
+          "oklch(95% 0.0285 27.89)"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Ночной фон",
+        "tonalRamp": [
+          "oklch(15% 0.0069 225.75)",
+          "oklch(26% 0.0120 225.75)",
+          "oklch(38% 0.0175 225.75)",
+          "oklch(49% 0.0207 225.75)",
+          "oklch(61% 0.0179 225.75)",
+          "oklch(72% 0.0129 225.75)",
+          "oklch(84% 0.0074 225.75)",
+          "oklch(95% 0.0023 225.75)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Чернила",
+        "tonalRamp": [
+          "oklch(15% 0.0090 211.93)",
+          "oklch(26% 0.0156 211.93)",
+          "oklch(38% 0.0228 211.93)",
+          "oklch(49% 0.0270 211.93)",
+          "oklch(61% 0.0234 211.93)",
+          "oklch(72% 0.0168 211.93)",
+          "oklch(84% 0.0096 211.93)",
+          "oklch(95% 0.0030 211.93)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Панель",
+        "tonalRamp": [
+          "oklch(15% 0.0078 210.02)",
+          "oklch(26% 0.0135 210.02)",
+          "oklch(38% 0.0198 210.02)",
+          "oklch(49% 0.0235 210.02)",
+          "oklch(61% 0.0203 210.02)",
+          "oklch(72% 0.0146 210.02)",
+          "oklch(84% 0.0083 210.02)",
+          "oklch(95% 0.0026 210.02)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Разделитель",
+        "tonalRamp": [
+          "oklch(15% 0.0088 211.39)",
+          "oklch(26% 0.0152 211.39)",
+          "oklch(38% 0.0222 211.39)",
+          "oklch(49% 0.0263 211.39)",
+          "oklch(61% 0.0228 211.39)",
+          "oklch(72% 0.0164 211.39)",
+          "oklch(84% 0.0094 211.39)",
+          "oklch(95% 0.0029 211.39)"
+        ]
+      },
+      "sub": {
+        "role": "neutral",
+        "displayName": "Вторичный текст",
+        "tonalRamp": [
+          "oklch(15% 0.0072 208.13)",
+          "oklch(26% 0.0125 208.13)",
+          "oklch(38% 0.0183 208.13)",
+          "oklch(49% 0.0216 208.13)",
+          "oklch(61% 0.0187 208.13)",
+          "oklch(72% 0.0135 208.13)",
+          "oklch(84% 0.0077 208.13)",
+          "oklch(95% 0.0024 208.13)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Первый экран",
+        "purpose": "Заголовок над панорамой"
+      },
+      "headline": {
+        "displayName": "Заголовок",
+        "purpose": "Названия разделов"
+      },
+      "title": {
+        "displayName": "Название",
+        "purpose": "Скин в карточке"
+      },
+      "body": {
+        "displayName": "Основной текст",
+        "purpose": "Описания и пояснения"
+      },
+      "label": {
+        "displayName": "Действие",
+        "purpose": "Кнопки и ссылки"
+      },
+      "meta": {
+        "displayName": "Данные",
+        "purpose": "Игра, Float и рублёвый эквивалент"
+      }
+    },
+    "shadows": [
+      {
+        "name": "Меню",
+        "value": "0 8px 32px #06121735",
+        "purpose": "Отделяет навигацию от города."
+      },
+      {
+        "name": "Подтверждение",
+        "value": "0 12px 36px #020b0d77",
+        "purpose": "Поднимает сообщение над содержимым."
+      },
+      {
+        "name": "Предмет",
+        "value": "0 22px 20px #061217b3",
+        "purpose": "Тень по контуру предмета на фоне Float."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.2,.8,.2,1)",
+        "purpose": "Переходы масштаба и положения."
+      },
+      {
+        "name": "pin",
+        "value": "400ms",
+        "purpose": "Появление меток с шагом 110 мс."
+      },
+      {
+        "name": "pixels",
+        "value": "130ms",
+        "purpose": "Интервал перерисовки окон города."
+      },
+      {
+        "name": "press",
+        "value": "140ms",
+        "purpose": "Масштаб нажатой кнопки 0,97."
+      },
+      {
+        "name": "open",
+        "value": "200ms",
+        "purpose": "Открытие диалога."
+      },
+      {
+        "name": "toast",
+        "value": "220ms",
+        "purpose": "Появление подтверждения снизу."
+      },
+      {
+        "name": "zoom",
+        "value": "400ms",
+        "purpose": "Увеличение предмета в просмотре в 1,65 раза."
+      },
+      {
+        "name": "reduced",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Без переходов и плавной прокрутки. Видео запускается вручную."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "Четыре колонки",
+        "value": "1251px"
+      },
+      {
+        "name": "Три колонки",
+        "value": "1250px"
+      },
+      {
+        "name": "Скрытие верхних вкладок",
+        "value": "1140px"
+      },
+      {
+        "name": "Поля пополнения",
+        "value": "940px"
+      },
+      {
+        "name": "Компактное нижнее меню",
+        "value": "870px"
+      },
+      {
+        "name": "Верхнее меню и две колонки",
+        "value": "850px"
+      },
+      {
+        "name": "Одна колонка в диалоге",
+        "value": "580px"
+      },
+      {
+        "name": "Узкий телефон",
+        "value": "365px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Добавление в корзину",
+      "kind": "button",
+      "refersTo": "buy",
+      "description": "В быстром просмотре и подборке Float.",
+      "html": "<button type=\"button\" class=\"ds-buy\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M12 2v20M2 12h20\"/></svg>В корзину</button>",
+      "css": ".ds-buy{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;min-height:44px;border:0;border-radius:10px;text-decoration:none;font:13px var(--mono,Code,monospace);background:var(--green,#69fd98);color:var(--ink,#112529);cursor:pointer;transition:background-color .17s,color .17s,transform .14s var(--ease,cubic-bezier(.2,.8,.2,1))}.ds-buy:hover{background:var(--soft,#98feb8);color:var(--bg,#061217)}.ds-buy:active{transform:scale(.97)}.ds-buy:focus-visible{outline:2px solid var(--green,#69fd98);outline-offset:3px} @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Контурная кнопка",
+      "kind": "button",
+      "refersTo": "outline",
+      "description": "Действие в карточке каталога.",
+      "html": "<button type=\"button\" class=\"ds-buy\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M12 2v20M2 12h20\"/></svg>В корзину</button>",
+      "css": ".ds-buy{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;min-height:44px;border:0;border-radius:10px;text-decoration:none;font:13px var(--mono,Code,monospace);background:var(--green,#69fd98);color:var(--ink,#112529);cursor:pointer;transition:background-color .17s,color .17s,transform .14s var(--ease,cubic-bezier(.2,.8,.2,1))}.ds-buy:hover{background:var(--soft,#98feb8);color:var(--bg,#061217)}.ds-buy:active{transform:scale(.97)}.ds-buy:focus-visible{outline:2px solid var(--green,#69fd98);outline-offset:3px}.ds-buy:not(:hover){background:none;color:var(--green,#69fd98);box-shadow:inset 0 0 0 1px #69fd9873} @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Пополнение",
+      "kind": "button",
+      "refersTo": "finance-submit",
+      "description": "Основное действие на светлой панели.",
+      "html": "<button type=\"button\" class=\"ds-buy\">Пополнить Steam</button>",
+      "css": ".ds-buy{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;min-height:44px;border:0;border-radius:10px;text-decoration:none;font:13px var(--mono,Code,monospace);background:var(--green,#69fd98);color:var(--ink,#112529);cursor:pointer;transition:background-color .17s,color .17s,transform .14s var(--ease,cubic-bezier(.2,.8,.2,1))}.ds-buy:hover{background:var(--soft,#98feb8);color:var(--bg,#061217)}.ds-buy:active{transform:scale(.97)}.ds-buy:focus-visible{outline:2px solid var(--green,#69fd98);outline-offset:3px}.ds-buy{background:var(--ink,#112529);color:var(--green,#69fd98)}.ds-buy:hover{background:var(--bg,#061217);color:var(--green,#69fd98)}.ds-buy:focus-visible{outline-color:var(--ink,#112529)} @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Переход в каталог",
+      "kind": "button",
+      "refersTo": "catalog-link",
+      "description": "Квадрат с плюсом и контурная подпись.",
+      "html": "<a class=\"ds-link\" href=\"#catalog\"><i><svg aria-hidden=\"true\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M12 2v20M2 12h20\"/></svg></i><span>Открыть каталог</span></a>",
+      "css": ".ds-link{display:inline-flex;color:var(--green,#69fd98);text-decoration:none;font:13px var(--mono,Code,monospace)}.ds-link i,.ds-link span{display:grid;place-items:center;border-radius:10px;transition:background .2s,color .2s,transform .24s var(--ease,cubic-bezier(.2,.8,.2,1))}.ds-link i{width:40px;height:40px;background:var(--green,#69fd98);color:var(--ink,#112529)}.ds-link span{padding:0 14px;border:1px solid var(--green,#69fd98)}.ds-link:hover i{transform:rotate(90deg)}.ds-link:hover span{background:var(--green,#69fd98);color:var(--bg,#061217)}.ds-link:active{transform:scale(.97)}.ds-link:focus-visible{outline:2px solid var(--green,#69fd98);outline-offset:3px} @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Поле ввода",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Ограничение цены в фильтрах.",
+      "html": "<label class=\"ds-field\">До, Peels<input inputmode=\"decimal\" placeholder=\"Любая цена\"></label>",
+      "css": ".ds-field{display:grid;gap:8px;color:var(--mint,#c8ffd9);font:14px Peel,sans-serif}.ds-field input{min-width:0;border:1px solid var(--line,#283c40);color:var(--mint,#c8ffd9);background:var(--bg,#061217);border-radius:9px;padding:12px;caret-color:var(--green,#69fd98);font:16px Peel,sans-serif}.ds-field input::placeholder{color:var(--sub,#9baeb1)}.ds-field input:focus-visible{outline:2px solid var(--green,#69fd98);outline-offset:3px} @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Верхние вкладки",
+      "kind": "nav",
+      "refersTo": "tabs",
+      "description": "Текущий раздел отмечен нижней линией.",
+      "html": "<nav class=\"ds-tabs\"><a href=\"#home\">Index.page</a><a aria-current=\"location\" href=\"#catalog\">Catalog.section</a><a href=\"#float\">Float.section</a></nav>",
+      "css": ".ds-tabs{display:flex;height:28px;background:var(--bg,#061217);border-bottom:1px solid #152427;font:11px var(--mono,Code,monospace);overflow-x:auto}.ds-tabs a{display:flex;align-items:center;padding:0 10px;color:#809796;text-decoration:none;border-bottom:2px solid transparent}.ds-tabs a:hover,.ds-tabs a[aria-current]{color:var(--green,#69fd98);border-color:var(--green,#69fd98)}.ds-tabs a:focus-visible{outline:2px solid var(--green,#69fd98);outline-offset:-3px} @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Данные карточки",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Фрагмент карточки с названием, ценой и действием.",
+      "html": "<article class=\"ds-card\"><small>CS2 / 0.121000</small><a href=\"#skin/6\">AK-47 | Asiimov</a><div>4 812,51 Peels<small>7 700,02 ₽</small></div><button type=\"button\" class=\"ds-buy\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M12 2v20M2 12h20\"/></svg>В корзину</button></article>",
+      "css": ".ds-buy{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;min-height:44px;border:0;border-radius:10px;text-decoration:none;font:13px var(--mono,Code,monospace);background:var(--green,#69fd98);color:var(--ink,#112529);cursor:pointer;transition:background-color .17s,color .17s,transform .14s var(--ease,cubic-bezier(.2,.8,.2,1))}.ds-buy:hover{background:var(--soft,#98feb8);color:var(--bg,#061217)}.ds-buy:active{transform:scale(.97)}.ds-buy:focus-visible{outline:2px solid var(--green,#69fd98);outline-offset:3px}.ds-buy:not(:hover){background:none;color:var(--green,#69fd98);box-shadow:inset 0 0 0 1px #69fd9873}.ds-card{display:grid;padding:16px;color:var(--mint,#c8ffd9);background:var(--panel,#0e1f22);border-radius:14px;font:16px/1.35 Peel,sans-serif;transition:background .2s}.ds-card:hover{background:var(--ink,#112529)}.ds-card small{display:block;color:var(--sub,#9baeb1);font:12px var(--mono,Code,monospace);letter-spacing:0}.ds-card a{margin-top:10px;font-size:clamp(17px,1.34vw,24px);line-height:1.16;letter-spacing:-.026em;text-decoration:none;color:inherit}.ds-card a:hover{color:var(--green,#69fd98)}.ds-card a:focus-visible{outline:2px solid var(--green,#69fd98);outline-offset:3px}.ds-card div{display:grid;gap:4px;color:var(--green,#69fd98);font-size:clamp(18px,1.4vw,25px);letter-spacing:-.035em;margin:19px 0 14px} @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Подтверждение добавления",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Прямая ссылка на корзину и отдельная кнопка закрытия.",
+      "html": "<div class=\"ds-toast\"><span role=\"status\">AK-47 | Asiimov в корзине</span><a href=\"#cart\">Перейти в корзину</a><button type=\"button\" aria-label=\"Закрыть уведомление\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 14 14M5 19 19 5\"/></svg></button></div>",
+      "css": ".ds-toast{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:15px/1.35 Peel,sans-serif;padding:8px 8px 8px 20px;border-radius:12px;color:var(--ink,#112529);background:var(--mint,#c8ffd9);box-shadow:0 12px 36px #020b0d77}.ds-toast a{background:var(--bg,#061217);color:var(--green,#69fd98);font:13px var(--mono,Code,monospace);text-decoration:none;padding:14px;border-radius:9px;white-space:nowrap}.ds-toast button{border:0;display:grid;place-items:center;width:44px;height:44px;background:none;color:inherit;cursor:pointer}.ds-toast button:active{transform:scale(.97)}.ds-toast :focus-visible{outline:2px solid var(--ink,#112529);outline-offset:3px} @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Ночной город PixelPeel",
+    "overview": "Прямой визуальный ориентир по выбору владельца — [Ethiack](https://ethiack.com/). На фоне ночного города видны светло-зелёный заголовок и меню по центру у нижнего края. Красные метки привязаны к конкретным скинам.\n\nВ каталоге на первый план выходят сами предметы. Игрок сравнивает рисунок, цену и износ, поэтому изображения сохраняют исходные цвета, а цена в Peels и точный Float остаются рядом с предметом.",
+    "keyCharacteristics": [
+      "Тёмный сине-зелёный фон и светлая мята.",
+      "Гротеск для названий, моноширинный шрифт для показаний и команд.",
+      "Полноцветный предмет на однотонной поверхности."
+    ],
+    "rules": [],
+    "dos": [
+      "Показывать цену в Peels первой, рублёвый эквивалент второй строкой.",
+      "Синхронизировать ссылку на корзину во всех представлениях одного предмета.",
+      "Оставлять точное значение Float читаемым под изображением."
+    ],
+    "donts": [
+      "Не переносить тонировку панорамы на изображения товаров.",
+      "Не скрывать доступ к предмету за наведением мыши.",
+      "Не размещать подтверждение добавления под открытым диалогом."
+    ]
+  }
+}
