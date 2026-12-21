@@ -25,22 +25,22 @@ typography:
     lineHeight: 1.12
     letterSpacing: "-0.02em"
   title:
-    fontFamily: "Pixeloid Sans, sans-serif"
+    fontFamily: "Manrope, sans-serif"
     fontSize: "clamp(17px, 1.34vw, 24px)"
     fontWeight: 400
     lineHeight: 1.25
     letterSpacing: "0"
   body:
-    fontFamily: "Pixeloid Sans, sans-serif"
+    fontFamily: "Manrope, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.45
   label:
-    fontFamily: "Pixeloid Sans, sans-serif"
+    fontFamily: "IBM Plex Mono, monospace"
     fontSize: "14px"
     fontWeight: 400
   meta:
-    fontFamily: "Pixeloid Sans, sans-serif"
+    fontFamily: "IBM Plex Mono, monospace"
     fontSize: "12px"
     fontWeight: 400
 rounded:
@@ -120,7 +120,7 @@ components:
 
 **Key Characteristics:**
 - Тёмный сине-зелёный фон и светлая мята.
-- Пиксельный шрифт Pixeloid Sans с цифрами одинаковой ширины.
+- Пиксельные заголовки Pixeloid Sans, основной текст Manrope и служебные подписи IBM Plex Mono.
 - Полноцветный предмет на однотонной поверхности.
 
 ## Colors
@@ -134,7 +134,9 @@ components:
 
 [Pixeloid Sans](https://ggbot.itch.io/pixeloid-font) от GGBotNet подключён локально в начертаниях Regular и Bold по [лицензии SIL OFL 1.1](public/fonts/pixeloid.txt). Оба начертания включают кириллицу, латиницу и знак рубля. Для звезды ★ в названиях скинов браузер использует запасной шрифт.
 
-Заголовки, основной текст, формы, цены и буквы в плитках набраны Regular. У основного текста размер 16 px и межстрочный интервал 1,45. На телефоне заголовок первого экрана меняется от 26 до 54 px. В карточках размер цены на компьютере составляет 18–25 px, под ней рублёвый эквивалент набран кеглем 12 px. Bold выделяет название PixelPeel в меню, подвале и заставке, а также названия игр в каталоге.
+Pixeloid Sans Regular используется только для заголовков, крупных букв STEAM и PEELS и фонового числа Float. Название PixelPeel на заставке и в подвале набрано Bold.
+
+[Manrope](public/fonts/manrope.txt) используется для основного текста, навигации, названий товаров, цен в Peels и полей ввода. Размер основного текста 16 px, межстрочный интервал 1,45. [IBM Plex Mono](public/fonts/ibmplexmono.txt) используется для меток города, вкладок, кнопок действий, технических подписей, значений Float и рублёвых цен в карточках. Оба шрифта подключены локально для кириллицы и латиницы.
 
 ## Layout
 
