@@ -30,8 +30,8 @@ const splashReady = new Promise(resolve=>{
   new Promise(done=>document.addEventListener('DOMContentLoaded',done,{once:true})),
   new Promise(done=>setTimeout(done,Math.max(0,720-elapsed()))),
   poster.decode(),
-  document.fonts.load('600 40px Peel','PixelPeel'),
-  document.fonts.load('350 48px Peel','Магазин')
+  document.fonts.load('700 40px "Pixeloid Sans"','PixelPeel'),
+  document.fonts.load('400 48px "Pixeloid Sans"','Магазин')
  ]).then(()=>{
   if(cover.isConnected)finish(true)
  })

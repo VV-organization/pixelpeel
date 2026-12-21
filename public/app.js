@@ -29,8 +29,8 @@ function positionPeek(pin){
  const peek=pin.querySelector('.peek')
  const width=peek.offsetWidth, height=peek.offsetHeight
  const obstacles=all('h1,.intro,.dock,#pause').map(el=>el.getBoundingClientRect())
- const landscape=matchMedia('(min-width:500px) and (max-width:850px) and (max-height:740px)').matches
- const leftEdge=landscape ? Math.min(label.left,innerWidth/2) : bounds.left+10
+ const landscape=$('.mobile-menu').offsetWidth&&innerWidth>=500&&innerHeight<=740
+ const leftEdge=landscape ? Math.min(label.left,innerWidth/2,bounds.right-width-10) : bounds.left+10
  const neighbors=all('.pin').filter(other=>other!==pin&&other.offsetWidth)
   .map(other=>({other,box:other.querySelector('.pin-label').getBoundingClientRect()}))
  const options=[]
@@ -92,7 +92,8 @@ addEventListener('resize',closePin)
 addEventListener('scroll',closePin,{passive:true})
 
 const video=$('video'), canvas=$('#pixels'), ctx=canvas.getContext('2d')
-let paused=reduced.matches, visible=true, timer
+const floatStage=$('.float-stage')
+let paused=reduced.matches, visible=true, timer, decodeTimer
 function paint(){
  const w=canvas.width=Math.ceil(canvas.clientWidth/19), h=canvas.height=Math.ceil(canvas.clientHeight/19)
  const t=video.currentTime
@@ -117,7 +118,7 @@ function playScene(){
  }
  footerMotion(!paused&&!document.hidden)
  document.body.classList.toggle('paused',paused)
- if(paused)$('.float-stage').classList.remove('scanning')
+ if(paused||document.hidden)stopScan()
 }
 $('#pause').onclick=$('#footer-pause').onclick=()=>{paused=!paused;playScene()}
 reduced.onchange=()=>{paused=reduced.matches;playScene()}
@@ -167,8 +168,12 @@ function catalog(reset=true){
  if(sort==='float')results.sort((a,b)=>(a.float||2)-(b.float||2))
  else if(sort)results.sort((a,b)=>sort==='up'?a.price-b.price:b.price-a.price)
  $('#found').textContent='Найдено · '+results.length
- $('#cards').innerHTML=results.length?results.slice(0,limit).map(card).join(''):'<div class="empty">Таких скинов нет. Попробуйте изменить запрос.<button class="outline" data-action="reset">Сбросить фильтры</button></div>'
+ const grid=$('#cards')
+ if(reset)grid.replaceChildren()
+ const first=grid.childElementCount
+ grid.insertAdjacentHTML('beforeend',results.length?results.slice(first,limit).map(card).join(''):'<div class="empty">Таких скинов нет. Попробуйте изменить запрос.<button class="outline" data-action="reset">Сбросить фильтры</button></div>')
  $('#more').innerHTML=results.length>limit?'<button class="cta" data-action="more"><i></i><span>Показать ещё</span></button>':''
+ grid.dispatchEvent(new CustomEvent('catalogrender',{detail:{first}}))
 }
 $('#filters').onclick=e=>{
  const pane=$('#filter-options')
@@ -181,9 +186,32 @@ catalog()
 
 let floatIndex=0
 const clean=inventory.filter(p=>p.condition==='Прямо с завода'&&p.float>0).sort((a,b)=>a.float-b.float)
-const floatStage=$('.float-stage')
+function stopScan(){
+ clearInterval(decodeTimer)
+ floatStage.classList.remove('scanning')
+ $('.specimen .outgoing')?.remove()
+ const code=$('.readout code')
+ if(code)code.textContent=$('#float-view .digits').textContent
+}
+function scanFloat(){
+ if(paused||reduced.matches||document.hidden)return
+ floatStage.classList.add('scanning')
+ // Only the decorative readout decodes. The actual wear and price stay readable.
+ const code=$('.readout code'), wear=$('#float-view .digits').textContent
+ const glyphs='X7+0?F#3/9<>'
+ let step=0
+ clearInterval(decodeTimer)
+ function decode(){
+  code.textContent=Array.from(wear,(digit,i)=>i<step-2?digit:glyphs[(i*7+step*5)%glyphs.length]).join('')
+  if(++step>wear.length+2)clearInterval(decodeTimer)
+ }
+ decode()
+ decodeTimer=setInterval(decode,58)
+}
 function showFloat(index,animate=false){
  const p=clean[index]
+ const previous=$('.specimen img')
+ stopScan()
  floatIndex=index
  const sequence=String(index+1).padStart(2,'0')
  const wear=p.float.toFixed(6)
@@ -193,54 +221,35 @@ function showFloat(index,animate=false){
   `FACTORY_NEW\n${p.stattrak?'STATTRAK':'STANDARD'}\n${p.rarity}`,
   `> ${p.weapon}\n> ${p.finish}\n> FN_${sequence}`
  ]
- floatStage.classList.toggle('scanning',animate&&!paused&&!reduced.matches)
  $('.float-fx').innerHTML=`<div class="static-noise"></div>
   ${notes.map(note=>`<span>${note}</span>`).join('')}`
  $('#float-view').innerHTML=`<button class="specimen" data-action="quick" data-id="${p.id}" aria-label="Рассмотреть ${p.name}">${photo(p)}</button>
- <div class="readout" aria-hidden="true"><div class="sweep"></div>${wear}</div>
+ <div class="readout" aria-hidden="true"><div class="sweep"></div><code>${wear}</code></div>
  <h3>${p.name}</h3><p>Factory New · <span class="digits">${wear}</span> · <span>${peels(p.price)}</span></p>${buySlot(p)}`
  all('[data-float]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.float)===floatIndex))
+ floatStage.dispatchEvent(new Event('floatrender'))
+ if(animate&&!paused&&!reduced.matches&&!document.hidden){
+  if(previous){
+   previous.alt=''
+   previous.className='outgoing'
+   previous.addEventListener('animationend',()=>previous.remove(),{once:true})
+   $('.specimen').append(previous)
+  }
+  scanFloat()
+ }
 }
 $('#float-list').innerHTML=clean.map((p,i)=>`<button data-float="${i}" aria-label="${p.name} · ${p.float.toFixed(6)}">${photo(p)}${p.float.toFixed(6)}</button>`).join('')
 showFloat(0)
-// Run the first scan only when the specimen comes into view.
-const firstScan=new IntersectionObserver(([entry])=>{
- if(!entry.isIntersecting)return
- if(!paused&&!reduced.matches)floatStage.classList.add('scanning')
- firstScan.disconnect()
-},{threshold:.35})
-firstScan.observe($('.specimen'))
-// Ten-unit letterforms, each centered in a single background tile.
-const tileLetters={
- S:'M8.5 2h-1q0-1-1-1h-4q-1 0-1 1v1.5q0 1 1 1h4q2 0 2 2V8q0 2-2 2h-4q-2 0-2-2h1q0 1 1 1h4q1 0 1-1V6.5q0-1-1-1h-4q-2 0-2-2V2q0-2 2-2h4q2 0 2 2Z',
- T:'M1 0h7v1H5.5Q5 1 5 1.5V10H4V1.5Q4 1 3.5 1H1Z',
- E:'M1.5 0h6v1H3q-.5 0-.5.5v2q0 .5.5.5h3.5v1H3q-.5 0-.5.5v3q0 .5.5.5h4.5v1h-6Z',
- A:'M.5 10V3H1Q1.5 3 1.5 2.5V1H2Q2.5 1 2.5 .5V0H6.5V.5Q6.5 1 7 1H7.5V2.5Q7.5 3 8 3H8.5V10H7.5V6.5Q7.5 6 7 6H2Q1.5 6 1.5 6.5V10ZM2 5H7Q7.5 5 7.5 4.5V3.5Q7.5 3 7 3H6.5V1.5Q6.5 1 6 1H3Q2.5 1 2.5 1.5V3H2Q1.5 3 1.5 3.5V4.5Q1.5 5 2 5Z',
- M:'M0 10V0H1V1.5Q1 2 1.5 2H2V3.5Q2 4 2.5 4H3V5.5Q3 6 3.5 6H4V7.5Q4 8 4.5 8T5 7.5V6H5.5Q6 6 6 5.5V4H6.5Q7 4 7 3.5V2H7.5Q8 2 8 1.5V0H9V10H8V4.5Q8 4 7.5 4T7 4.5V6H6.5Q6 6 6 6.5V8H5.5Q5 8 5 8.5V9H4V8.5Q4 8 3.5 8H3V6.5Q3 6 2.5 6H2V4.5Q2 4 1.5 4T1 4.5V10Z',
- P:'M1 10V0h5q2 0 2 2v2q0 2-2 2H2.5Q2 6 2 6.5V10ZM2 5h4q1 0 1-1V2q0-1-1-1H2Z',
- L:'M1.5 0h1v8.5q0 .5.5.5h4.5v1h-6Z'
-}
 function tiledHeading(label,word){
- const letters=Array.from(word.toUpperCase(),letter=>
-  `<svg viewBox="0 0 9 10" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${tileLetters[letter]}"/></svg>`
- ).join('')
- return `<h2 aria-label="${label} ${word}"><span>${label}</span><span class="tile-word">${letters}</span></h2>`
+ const letters=Array.from(word.toUpperCase(),letter=>`<span data-letter="${letter}">${letter}</span>`).join('')
+ return `<h2 aria-label="${label} ${word}"><span>${label}</span><span class="tile-word" aria-hidden="true">${letters}</span></h2>`
 }
 $('#steam').innerHTML=tiledHeading('Пополнить','Steam')+calculator(true)
 $('#calculator').innerHTML=tiledHeading('Калькулятор','Peels')+calculator()
 
-// Each edge enters separately, even when the answers make the FAQ taller.
-const bandObserver=new IntersectionObserver(entries=>{
- for(const entry of entries){
-  if(!entry.isIntersecting)continue
-  entry.target.classList.add('in-view')
-  bandObserver.unobserve(entry.target)
- }
-})
 function faqBand(selector,heights){
  const edge=$(selector)
- edge.innerHTML=heights.map(height=>`<i style="height:${height}%;--time:${330+height*4}ms"></i>`).join('')
- bandObserver.observe(edge)
+ edge.innerHTML=heights.map(height=>`<i style="--peak:${height/100}"></i>`).join('')
 }
 faqBand('.faq-top',[0,98,0,5,0,0,34,0,39,99,61,0,0,100,38,99,39,86,0,0,0,93,0,4])
 faqBand('.faq-bottom',[19,68,76,49,13,41,46,34,61,34,82,57,100,95,100,21,46,24,80,85,63,100,29,54])
@@ -272,9 +281,13 @@ document.addEventListener('click',e=>{
  const {action,id,sum,game:chosen,float}=el.dataset
  const slot=el.closest('.buy-slot')
  if(sum){el.form.elements.amount.value=fmt(sum*100);calculate(el.form);return}
- if(chosen!==undefined){game=chosen;filters();catalog();$('#games [aria-pressed=true]').focus({preventScroll:true});return}
+ if(chosen!==undefined){
+  game=chosen;filters();catalog()
+  if(e.detail===0)$('#games [aria-pressed=true]').focus({preventScroll:true})
+  return
+ }
  if(float!==undefined){
-  if(Number(float)!==floatIndex)showFloat(Number(float),e.detail>0)
+  if(Number(float)!==floatIndex)showFloat(Number(float),true)
   return
  }
  if(!action){
@@ -291,7 +304,7 @@ document.addEventListener('click',e=>{
  case 'more':{
   const first=limit
   limit+=12;catalog(false)
-  all('#cards .art')[first]?.focus({preventScroll:true})
+  if(e.detail===0)all('#cards .art')[first]?.focus()
   break
  }
  case 'zoom':el.setAttribute('aria-pressed',el.getAttribute('aria-pressed')!=='true');break
@@ -312,10 +325,21 @@ document.addEventListener('click',e=>{
   state.cart.push(id)
   save();sync(id)
   if(e.detail===0)slot?.querySelector('.buy')?.focus({preventScroll:true})
-  notify(item(id).name+' в корзине',true)
+  notify('В корзине · '+item(id).name,true)
   break
  }
- case 'remove':state.cart=state.cart.filter(n=>n!==id);save();sync(id);cart();break
+ case 'remove':{
+  const position=$('#panel .content').scrollTop
+  const index=state.cart.indexOf(id)
+  state.cart=state.cart.filter(n=>n!==id)
+  save();sync(id);cart()
+  $('#panel .content').scrollTop=position
+  if(e.detail===0){
+   const buttons=all('#panel .line button')
+   ;(buttons[index]||buttons.at(-1)||$('#panel .empty a'))?.focus()
+  }
+  break
+ }
  case 'account':account();break
  case 'deficit':balance(true);break
  case 'balance':balance(false);break
