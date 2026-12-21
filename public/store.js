@@ -101,7 +101,7 @@ function quick(p,full=false){
  ${full&&similar.length?'<h3>Похожие скины</h3><div class="grid">'+similar.map(card).join('')+'</div>':''}`,'wide')
 }
 function empty(text){
- return `<div class="empty"><p>${text}</p><a href="#catalog" class="buy">Открыть каталог</a></div>`
+ return `<div class="empty"><p>${text}</p><a href="catalog.html" class="buy">Открыть каталог</a></div>`
 }
 function favorites(){
  show('Избранное',state.favorites.length?'<div class="grid">'+state.favorites.map(id=>card(item(id))).join('')+'</div>':empty('Нажмите на сердце рядом со скином, чтобы сохранить его здесь.'),'wide favorites')
@@ -150,7 +150,7 @@ function cart(){
  <div class="row"><span>Итого</span>${peels(total())}</div>
  ${due?`<p>Не хватает ${peels(due)}</p><button class="buy" data-action="deficit">Пополнить баланс</button>`:
  '<form id="checkout">'+tradeField()+errorBox+'<button class="buy">Оплатить '+peels(total())+'</button></form>'}
- <a href="#catalog" class="more-detail">Вернуться в каталог</a>`,'basket')
+ <a href="catalog.html" class="more-detail">Вернуться в каталог</a>`,'basket')
  if(!due)$('#checkout').onsubmit=e=>{
   e.preventDefault()
   if(!readTrade(e.target)||!state.cart.length||shortfall())return
@@ -158,7 +158,7 @@ function cart(){
   state.balance-=amount
   state.cart=[]
   record(names,'−'+peels(amount))
-  show('Заказ оформлен','<p>'+names+'</p><div class="row"><span>Списано</span>'+peels(amount)+'</div><button class="buy" data-action="account">История покупок</button><a href="#catalog" class="more-detail">К каталогу</a>')
+  show('Заказ оформлен','<p>'+names+'</p><div class="row"><span>Списано</span>'+peels(amount)+'</div><button class="buy" data-action="account">История покупок</button><a href="catalog.html" class="more-detail">К каталогу</a>')
  }
 }
 function calculator(steam=false,amount=100000,back=false){

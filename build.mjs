@@ -6,6 +6,6 @@ for (const p of data) {
   accessSync("public/skins/"+p.id+".webp");
   if (!Number.isSafeInteger(p.price) || p.price<=0) throw Error(p.name);
 }
-for (const file of ["loading","app","store","footer","entrances"]) new Script(readFileSync("public/"+file+".js","utf8"));
+for (const file of ["loading","app","shop","store","footer","entrances"]) new Script(readFileSync("public/"+file+".js","utf8"));
 cpSync("public", "dist", {recursive:true});
 console.log("PixelPeel — "+data.length+" items");

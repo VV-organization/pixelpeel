@@ -12,6 +12,7 @@
 <script defer src="loading.js"></script>
 <script defer src="catalog.js"></script>
 <script defer src="store.js"></script>
+<script defer src="shop.js"></script>
 <script defer src="footer.js"></script>
 <script defer src="app.js"></script>
 <script defer src="entrances.js"></script>
@@ -37,23 +38,7 @@
   cover.dataset.start=performance.now()
  }
 </script>
-<a class="skip" href="#catalog">К каталогу</a>
-<nav class="tabs" aria-label="Разделы страницы">
-<a href="#home">Index.page</a><a href="#catalog">Catalog.section</a><a href="#float">Float.section</a><a href="#steam">Steam.section</a><a href="#calculator">Peels.section</a><a href="#faq">FAQ.section</a>
-</nav>
-<nav class="dock" aria-label="Меню">
-<a class="brand" href="#home"><img src="mark.svg" alt="" width="26" height="26">PixelPeel</a>
-<div class="links">
-<a href="#catalog">Каталог</a><a href="#float">Скин по Float</a><a href="#steam">Steam</a><a href="#calculator">Калькулятор</a><a href="#faq">FAQ</a>
-</div>
-<div class="actions">
-<button data-action="favorites" aria-label="Избранное" data-icon="heart"></button>
-<button data-action="account" aria-label="Личный кабинет" data-icon="user"></button>
-<button data-action="balance" class="money" aria-label="Пополнить баланс Peels"><i></i><span id="balance"></span></button>
-<button data-action="cart" class="cart" aria-label="Корзина"><span data-icon="cart"></span><b id="count">0</b></button>
-<button class="mobile-menu" data-action="menu">Меню <span data-icon="menu"></span></button>
-</div>
-</nav>
+<a class="skip" href="catalog.html">К каталогу</a>
 <main>
 <section id="home">
 <div class="scene" aria-hidden="true">
@@ -64,23 +49,12 @@
 <div class="hero-text">
 <h1>Магазин скинов для CS2, Rust и TF2.</h1>
 <div class="intro"><p>Выбирайте скины по рисунку, цене и износу. Нажмите на метку в городе, чтобы рассмотреть предмет, или откройте весь каталог PixelPeel.</p>
-<a href="#catalog" class="cta"><i></i><span>Открыть каталог</span></a></div>
+<a href="catalog.html" class="cta"><i></i><span>Открыть каталог</span></a></div>
 </div>
 <div id="targets"></div>
 <button id="pause" aria-label="Остановить анимацию" data-icon="pause"></button>
 </section>
-<section id="catalog" class="section">
-<div class="center">
-<div class="games" id="games"></div>
-<h2>Каталог скинов</h2>
-<p>1 Peels = 1,6 ₽</p>
-<div class="search"><input type="search" id="query" aria-label="Поиск по названию" placeholder="Название скина" autocomplete="off"><button id="filters" aria-expanded="false" aria-controls="filter-options"><span data-icon="sliders"></span> Фильтры</button></div>
-</div>
-<div id="filter-options" hidden></div>
-<div class="toolbar"><span id="found" role="status"></span><select id="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="up">Сначала дешевле</option><option value="down">Сначала дороже</option><option value="float">По Float</option></select></div>
-<div id="cards" class="grid"></div>
-<div class="center" id="more"></div>
-</section>
+<section id="catalog" class="section"></section>
 <section id="float" class="section">
 <div class="float-stage">
 <div class="float-fx" aria-hidden="true"></div>

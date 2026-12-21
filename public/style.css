@@ -109,7 +109,7 @@ body{overflow-x:clip}
 .scene:after{background:repeating-linear-gradient(87deg,#0004 0 1px,transparent 1px 2.6px);opacity:.85}
 .hero-text{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:59px 8vw 0 var(--gap)}
 .intro{width:clamp(330px,24vw,460px);font-size:clamp(16px,1.12vw,23px);line-height:1.38;text-wrap:pretty}
-.cta{display:inline-flex;align-items:stretch;margin-top:26px;font:14px var(--mono);color:var(--green)}
+.cta{display:inline-flex;align-items:stretch;margin-top:26px;font:400 16px/1.2 var(--display);color:var(--green)}
 .cta i{width:40px;height:40px;color:var(--ink);background:var(--green);border-radius:10px}
 .cta i:before,.cta i:after{width:22px;height:1.5px}
 .cta span{display:flex;align-items:center;padding:0 14px;border:1px solid var(--green);border-radius:10px}
@@ -152,6 +152,8 @@ body{overflow-x:clip}
 .above .peek{top:auto;bottom:calc(100% - 13px);border-radius:12px 12px 12px 0;transform:translateY(4px)}
 .above.align-end .peek{border-radius:12px 12px 0 12px}
 .shown .peek{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.pin.previewing .peek{transition:opacity .22s ease-out,transform .26s var(--ease)}
+.pin:focus-visible .peek{transition:none}
 .peek-top,.peek-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .peek-top>span:first-child{display:flex;align-items:center;gap:6px;color:#ffdea6}
 .peek-top>span:first-child:before{content:'';width:6px;height:6px;background:currentColor}
@@ -234,7 +236,7 @@ h1{flex-shrink:0;font-size:5.2vw}
 .hero-text{padding:calc(var(--dock-top) + 75px) var(--gap) max(38px,env(safe-area-inset-bottom));flex-direction:column;height:100%;width:100%}
 h1{font-size:clamp(26px,8.35vw,54px);max-width:12em}
 .intro{width:min(100%,350px);font-size:16px;line-height:1.3}
-.cta{font-size:14px;margin-top:20px}
+.cta{font-size:15px;margin-top:20px}
 .cta i{width:44px;height:44px}
 .scene:before{background:linear-gradient(180deg,#06121799,transparent 35%,transparent 58%,#061217bd 81%,var(--bg))}
 .scene video{object-position:44% center}
@@ -274,6 +276,7 @@ input::placeholder{color:var(--sub);text-overflow:ellipsis}
 .search input{background:none;border:none;flex:auto;color:var(--ink);padding:8px 14px;caret-color:var(--ink)}
 .search input::placeholder{color:#466054}
 .search button,.buy,.outline,.more-detail{display:flex;justify-content:center;align-items:center;gap:8px;font:14px var(--mono);padding:11px 16px;border-radius:10px;min-height:44px}
+.buy,.toast a{font:400 15px/1.2 var(--display)}
 .search button{background:var(--ink);color:var(--mint)}
 #filter-options,.toolbar{margin:34px auto 14px;display:flex;gap:12px;align-items:end;justify-content:space-between}
 #filter-options label{flex:1;min-width:0}
@@ -301,6 +304,13 @@ label{display:flex;flex-direction:column;gap:8px;font-size:14px}
 .cost{margin:19px 0 14px;color:var(--green);font-size:clamp(18px,1.4vw,25px);letter-spacing:-.015em;display:flex;flex-direction:column;gap:4px}
 .cost span{font:12px var(--mono);color:var(--sub);letter-spacing:0}
 .buy,.outline{color:var(--ink);background:var(--green);width:100%;min-height:44px;text-align:center}
+.card .buy-slot{container-type:inline-size}
+@container (max-width:194px){
+ .card a.buy{font-size:clamp(12px,9.2cqi,15px);letter-spacing:-.02em;padding-inline:2px}
+}
+@container (max-width:132px){
+ .card a.buy{letter-spacing:-.04em}
+}
 .outline,.card button.buy{color:var(--green);background:none;box-shadow:inset 0 0 0 1px #69fd9873}
 .outline{width:auto}
 .buy:hover,.card button.buy:hover,.outline:hover{background:var(--soft);color:var(--bg)}
@@ -546,7 +556,7 @@ dd{margin:0;text-align:right}
 .menu nav>*{padding:12px 0;text-align:left;border-bottom:1px solid var(--line);font-size:20px}
 .toast{position:fixed;z-index:40;bottom:88px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:8px 8px 8px 20px;border-radius:12px;background:var(--mint);color:var(--ink);box-shadow:0 12px 36px #020b0d77;animation:toast .22s var(--ease);font-size:15px}
 @keyframes toast{from{opacity:0;transform:translate(-50%,8px)}}
-.toast a{font:14px var(--mono);color:var(--green);background:var(--bg);padding:14px;border-radius:9px;white-space:nowrap}
+.toast a{color:var(--green);background:var(--bg);padding:14px;border-radius:9px;white-space:nowrap}
 /* Keep the confirmation in the native dialog, outside its scroll area. */
 dialog .toast{position:static;transform:none;animation:none;flex:none;width:100%;max-width:none;border-radius:0;box-shadow:none}
 .toast span[role=status]{min-width:0;overflow-wrap:anywhere;line-height:1.3}
@@ -609,7 +619,7 @@ dialog .toast{position:static;transform:none;animation:none;flex:none;width:100%
  .art{height:29vw}
  .name{font-size:clamp(14px,4vw,16px)}
  .cost{font-size:16px;margin:14px 0 10px}
- .card .buy{padding:6px 3px;gap:5px;font-size:clamp(12px,3.2vw,14px)}
+ .card .buy{padding:6px 3px;gap:5px}
  #filter-options label:has(select){grid-column:1/-1}
  .toolbar{font-size:13px;gap:6px}
  .search button{padding:10px 12px}
@@ -651,7 +661,6 @@ dialog .toast{position:static;transform:none;animation:none;flex:none;width:100%
  .card .cost{font-size:14px}
  .dock .brand{font-size:15px;padding-inline:6px}
  .mobile-menu{padding-inline:10px}
- .card .buy{font-size:11px}
  .toolbar{font-size:12px}
  .menu nav>*{padding:9px 0}
  .frame p{font-size:13px}
@@ -731,7 +740,8 @@ dialog .toast{position:static;transform:none;animation:none;flex:none;width:100%
  :root{--dock-top:max(10px,env(safe-area-inset-top))}
  .hero-text{padding-block:72px 14px;gap:8px}
  .peek-art{height:clamp(50px,50svh - 110px,72px)}
- .peek{width:min(282px,43vw);padding:8px;gap:4px}
+ .peek{width:min(282px,40vw);padding:8px;gap:4px}
+ .pin:nth-child(2){top:34%}
  .intro{width:49%;line-height:1.3}
  .cta{margin-top:10px}
  h1{font-size:clamp(24px,4.5vw,37px)}
@@ -740,7 +750,7 @@ dialog .toast{position:static;transform:none;animation:none;flex:none;width:100%
  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .card{padding:12px}
  .art{height:17vw}
- .card .buy{font-size:13px;padding-inline:4px}
+ .card .buy{padding-inline:4px}
  .intro{font-size:18px;width:22em}
 }
 @media(min-width:500px) and (max-width:1024px) and (max-height:600px){
@@ -757,7 +767,7 @@ dialog .toast{position:static;transform:none;animation:none;flex:none;width:100%
  .art{height:clamp(90px,25svh,130px)}
  .card{padding:10px}
  .card .name,.card .cost{font-size:16px;margin-top:8px}
- .card .buy{font-size:12px;padding-inline:4px}
+ .card .buy{padding-inline:4px}
  .finance section{grid-template-columns:repeat(2,minmax(0,1fr))}
  .finance section:before{background-size:10% 25%;--fade:linear-gradient(90deg,#0009 35%,#0003 56%)}
  .finance h2{grid-template-rows:repeat(4,1fr);font-size:clamp(22px,3vw,30px);padding-inline:4px}
@@ -794,7 +804,7 @@ dialog .toast{position:static;transform:none;animation:none;flex:none;width:100%
  .zoom{height:clamp(125px,44svh,250px)}
  .menu{width:min(680px,94vw)}
  .toast{display:flex;font-size:13px;padding:6px 10px;gap:8px}
- .toast a{font-size:12px;padding:10px}
+ .toast a{font-size:14px;padding:10px}
  body>.toast{bottom:max(10px,env(safe-area-inset-bottom))}
 }
 @media(min-width:500px) and (max-width:700px) and (max-height:600px){
@@ -805,4 +815,42 @@ dialog .toast{position:static;transform:none;animation:none;flex:none;width:100%
  .finance .fund{margin:16px 5% 24px}
  .frame h3{min-height:0}
  .card .cost{font-size:14px}
+}
+
+/* Standalone catalog: keep the controls and the first row together. */
+.catalog-page #catalog{--top:42px;position:relative;padding-block:var(--top) 110px}
+.catalog-back,.catalog-page .center p{display:flex;align-items:center;min-height:44px;font:14px var(--mono)}
+.catalog-back{gap:10px;width:fit-content;color:var(--mint)}
+.catalog-back svg{transform:rotate(180deg)}
+.catalog-back:hover{color:var(--green)}
+.catalog-page .center{display:grid;grid-template-columns:1fr minmax(340px,42%);align-items:center;gap:22px;margin-top:12px}
+.catalog-page .center p{position:absolute;right:var(--gap);top:var(--top);margin:0}
+.catalog-page h1{font-size:clamp(38px,3.6vw,66px);text-align:left;max-width:none;grid-area:1/1}
+.catalog-page .search{grid-area:1/2;margin:0 0 0 auto;min-width:0}
+.catalog-page .games{grid-column:1/-1;gap:clamp(24px,4vw,74px);justify-content:start;margin:0;max-width:none}
+.catalog-page .games button{font-size:clamp(18px,1.5vw,24px);padding:8px 0;min-height:44px}
+.catalog-page .toolbar{border-top:1px solid var(--line);padding-top:8px;margin:12px 0}
+.catalog-page #filter-options{margin:14px 0 22px}
+@media(max-width:1140px){.catalog-page #catalog{--top:14px}}
+@media(max-width:850px),(max-width:1024px) and (max-height:600px){
+ .catalog-page #catalog{--top:calc(var(--dock-top) + 54px);padding-bottom:32px}
+ .catalog-page .center{gap:12px;margin-top:5px}
+ .catalog-page h1{font-size:clamp(28px,4.4vw,36px)}
+ .catalog-page .toolbar{margin:4px 0 10px;padding:3px 0 0}
+}
+@media(max-width:700px){
+ .catalog-page .center{grid-template-columns:minmax(0,1fr);gap:10px}
+ .catalog-page h1{font-size:clamp(29px,8.8vw,40px)}
+ .catalog-page .games{gap:0;justify-content:space-between}
+ .catalog-page .games button{font-size:clamp(15px,4.5vw,19px)}
+ .catalog-page .search{grid-area:auto;max-width:none}
+ .catalog-page .toolbar{margin-top:8px;border-top:none}
+ .catalog-back,.catalog-page .center p{font-size:12px}
+}
+@media(min-width:550px) and (max-width:700px) and (max-height:430px){
+ .catalog-page .center{grid-template-columns:1fr minmax(0,52%);gap:4px}
+ .catalog-page h1{font-size:clamp(24px,4.4vw,30px)}
+ .catalog-page .search{grid-area:1/2}
+ .catalog-page .search button{padding-inline:8px}
+ .catalog-page .search input{padding-inline:6px}
 }

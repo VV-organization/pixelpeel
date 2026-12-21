@@ -34,7 +34,8 @@ with sync_playwright() as p:
         assert not cover.is_visible()
         assert not page.locator('dialog').is_visible()
         page.locator('.intro .cta').click()
-        page.wait_for_url(url + '#catalog')
+        page.wait_for_url('**/catalog.html')
+        assert page.locator('#cards .card').count() == 116
         assert not cover.count()
 
         page.goto(url + '?direct#cart', wait_until='domcontentloaded')

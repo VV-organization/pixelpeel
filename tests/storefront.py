@@ -84,8 +84,9 @@ with sync_playwright() as p:
         pg.mouse.move(8, 185)
         if w < 500:
             click('.mobile-menu')
-            click('dialog a[href="#catalog"]')
-            pg.wait_for_timeout(1000)
+            click('dialog a[href="catalog.html"]')
+            pg.wait_for_url('**/catalog.html')
+            assert pg.locator('#cards .card').count() == 116
             click('.card .art')
         else:
             key('.card .art')
@@ -143,6 +144,9 @@ with sync_playwright() as p:
         loc('#query').fill('asdfgh')
         assert 'Таких' in txt('#cards')
         click('#cards button')
+        if w < 500:
+            click('.catalog-back')
+            pg.wait_for_url('**/index.html#home')
         click('#more button')
         assert pg.locator('#cards .card').count() == 20
         click('[data-float="1"]')
